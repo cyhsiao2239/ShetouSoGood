@@ -65,9 +65,9 @@ export const foodStops = [
     name: '山岩關東煮',
     category: '宵夜',
     description: '清水岩一帶的夜間關東煮選擇，適合走完步道或參拜後補充熱食。',
-    address: '清水岩路社頭鄉農會農特產品精品館附近',
-    note: '確切地址與營業時間請先查詢店家資訊。',
-    mapQuery: '山岩關東煮 彰化縣社頭鄉清水岩路',
+    address: '511 彰化縣社頭鄉清水村山腳路一段 485 號',
+    note: '營業時間請先查詢店家資訊。',
+    mapQuery: '山岩關東煮 511彰化縣社頭鄉清水村山腳路一段485號',
     mapActionLabel: '在 Google 地圖搜尋',
   },
   {
