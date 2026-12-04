@@ -32,7 +32,9 @@ const filteredPlaces = computed(() => {
 })
 
 const pinGroups = computed(() => {
-  const pending = [...filteredPlaces.value]
+  const pending = filteredPlaces.value.filter(
+    (place) => Number.isFinite(place.latitude) && Number.isFinite(place.longitude),
+  )
   const groups = []
   const distanceLimit = 5.8 / zoom.value
 
