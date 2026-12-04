@@ -164,21 +164,29 @@ export const localFinds = [
   {
     name: '昇田食品',
     description: '社頭在地麥芽餅與鳳梨酥，麥芽餅口感不黏牙。',
-    address: '彰化縣社頭鄉',
-    note: '門市在台灣手套博物館附近，建議先查詢營業資訊。',
+    address: '511 彰化縣社頭鄉廣興村中山路一段 767 號（星巴克旁）',
+    note: '電話 04-872-4869；營業資訊請先確認。',
   },
   {
     name: '蕭家金蜂園',
     description: '社頭在地蜂蜜品牌，有方便攜帶的小瓶裝。',
-    address: '彰化縣社頭鄉',
-    note: '購買資訊請先向店家確認。',
+    address: '511 彰化縣社頭鄉東興村社石路 717 號',
+    note: '電話 04-872-2373；購買資訊請先向店家確認。',
   },
-].map((place) => ({ ...place, mapUrl: directions(place.address) }))
+  {
+    name: '山腳傳奇鳳梨酥',
+    description: '社頭在地鳳梨酥伴手禮。',
+    address: '511 彰化縣社頭鄉朝興村山腳路二段 479 巷 20 號',
+    note: '電話 04-873-4027；販售品項與營業資訊請先確認。',
+    mapUrl: 'https://share.google/88wPqHdDJkdFQGw5h',
+    mapActionLabel: '查看店家地圖',
+  },
+].map((place) => ({ ...place, mapUrl: place.mapUrl ?? directions(place.address) }))
 
 export const attractions = [
   {
     name: '社頭杜鵑花大道',
-    description: '忠義路上約兩公里的杜鵑花道，花季約在 3 月。',
+    description: '忠義路上約兩公里的杜鵑花道，花季約在 3 月；2026 織襪芭樂觀光節期間有波斯菊、向日葵花海與稻草裝置藝術，也設有近 50 攤農產與文創市集。',
     address: '彰化縣社頭鄉忠義路',
   },
   {
@@ -264,7 +272,7 @@ export const mapPlaces = [
   { id: 'weixiang', n: 8, name: '味香鍋貼', category: '吃喝', address: '彰化縣社頭鄉員集路二段 286 號', description: '老字號鍋貼，皮酥脆，也有湯包、蒸餃和湯麵。', latitude: 23.899887, longitude: 120.587384, query: '味香鍋貼 彰化縣社頭鄉員集路二段286號' },
   { id: 'hao', n: 9, name: '豪珈琲（豪咖啡）', category: '吃喝', address: '彰化縣社頭鄉社斗路一段 355 號', description: '自家烘焙咖啡與甜點；營業時間請出發前確認。', latitude: 23.89661, longitude: 120.584836, query: '豪珈琲 彰化縣社頭鄉社斗路一段355號' },
   { id: 'garden', n: 10, name: '四季花園', category: '吃喝', address: '彰化縣社頭鄉育英街 69 號', description: '庭園咖啡館，週二公休，假日建議訂位。', latitude: 23.901049, longitude: 120.584004, query: '四季花園 彰化縣社頭鄉育英街69號' },
-  { id: 'azalea', n: 11, name: '杜鵑花大道', category: '景點', address: '彰化縣社頭鄉忠義路', description: '約兩公里長的杜鵑花道，花季約在 3 月。', latitude: 23.895971, longitude: 120.598634, query: '社頭杜鵑花大道 彰化縣社頭鄉忠義路' },
+  { id: 'azalea', n: 11, name: '杜鵑花大道', category: '景點', address: '彰化縣社頭鄉忠義路', description: '約兩公里長的杜鵑花道，花季約在 3 月；2026 織襪芭樂觀光節期間有波斯菊、向日葵花海與稻草裝置藝術，也設有近 50 攤農產與文創市集。', latitude: 23.895971, longitude: 120.598634, query: '社頭杜鵑花大道 彰化縣社頭鄉忠義路' },
   { id: 'eco', n: 12, name: '清水岩生態展示中心', category: '景點', address: '彰化縣社頭鄉清水岩路 1 之 1 號', description: '展示昆蟲標本，旁邊是縣定古蹟清水岩寺。', latitude: 23.885792, longitude: 120.613639, query: '清水岩生態展示中心 彰化縣社頭鄉清水岩路1之1號' },
   { id: 'lake', n: 13, name: '月眉池', category: '景點', address: '彰化縣社頭鄉山腳路三段一帶', description: '適合散步拍照的池畔景點，也是環鄉接駁停靠點。', latitude: 23.919595, longitude: 120.604363, query: '社頭月眉池 彰化縣社頭鄉山腳路三段' },
   { id: 'park', n: 14, name: '里樂公園', category: '景點', address: '彰化縣社頭鄉里仁段 755 地號', description: '共融式親子公園，有襪子與芭樂造型遊具。', latitude: 23.897, longitude: 120.586, query: '社頭里樂公園 彰化縣社頭鄉里仁段755地號' },
@@ -307,15 +315,15 @@ export const mapPlaces = [
 }))
 
 export const festivalDays = [
-  { date: '12/11（五）', label: '12 月 11 日 週五', theme: '台語新潮流', hours: '9:00–21:30', stage: '向蕙玲、陳孟賢、杜忻恬、郭忠祐', shuttle: '9:00–22:00' },
-  { date: '12/12（六）', label: '12 月 12 日 週六', theme: '金曲大世代', hours: '9:00–21:30', stage: '19:30 晚會：彭佳慧、梁文音、張文綺、蘇侯宇', shuttle: '9:00–22:00' },
-  { date: '12/13（日）', label: '12 月 13 日 週日', theme: '全民愛嘻哈', hours: '9:00–17:30', stage: '玖壹壹、潤少、C.Holly、DJ 妖嬌（演出時段請看公所公告）', shuttle: '9:00–19:00' },
+  { date: '12/11（五）', label: '12 月 11 日 週五', theme: '台語新潮流', hours: '9:00–21:30', stage: '向蕙玲、陳孟賢、杜忻恬、郭忠祐', shuttle: '09:00–22:00；每 20 分鐘一班，人滿即發車' },
+  { date: '12/12（六）', label: '12 月 12 日 週六', theme: '金曲大世代', hours: '9:00–21:30', stage: '19:30 晚會：彭佳慧、梁文音、張文綺、蘇侯宇', shuttle: '09:00–22:00；每 20 分鐘一班，人滿即發車' },
+  { date: '12/13（日）', label: '12 月 13 日 週日', theme: '全民愛嘻哈', hours: '9:00–17:30', stage: '玖壹壹、潤少、C.Holly、DJ 妖嬌（演出時段請看公所公告）', shuttle: '09:00–19:00；每 20 分鐘一班，人滿即發車' },
 ]
 
 export const transitLines = [
-  { name: '紅線', color: '#E5574A', route: '社頭火車站 ⇄ 活動會場', time: '12/11–12/12 9:00–22:00；12/13 9:00–19:00。每 20 分鐘一班，人滿即發車。' },
-  { name: '藍線', color: '#4C6EF5', route: '彰化高鐵站、高鐵停車場 ⇄ 活動會場', time: '12/11–12/12 9:00–22:00；12/13 9:00–19:00。每 20 分鐘一班，人滿即發車。' },
-  { name: '黃線', color: '#FFC83D', route: '社頭火車站 → 忠義路花海與市集 → 清水岩生態展示中心', time: '12/11–12/13 9:00–17:00。環鄉景點接駁。' },
+  { name: '紅線', color: '#E5574A', route: '社頭火車站 ⇄ 活動會場', time: '12/11–12/12 09:00–22:00；12/13 09:00–19:00。免費，每 20 分鐘一班，人滿即發車。' },
+  { name: '藍線', color: '#4C6EF5', route: '彰化高鐵站、高鐵車站停車場 ⇄ 活動會場', time: '12/11–12/12 09:00–22:00；12/13 09:00–19:00。免費，每 20 分鐘一班，人滿即發車。', boarding: '從高鐵 1 號出口出站後左轉，走到站區路二段再右轉；沿路直行，經過紅綠燈到站區路一段，接駁車乘車處在左手邊。' },
+  { name: '黃線', color: '#FFC83D', route: '社頭火車站 → 忠義路花海與市集 → 清水岩生態展示中心', time: '12/11–12/13 09:00–17:00。免費環鄉接駁。' },
 ]
 
 export const transitOptions = [
@@ -325,7 +333,7 @@ export const transitOptions = [
   },
   {
     title: '搭高鐵',
-    description: '在高鐵彰化站下車，再轉乘計程車或租車前往社頭。',
+    description: '在高鐵彰化站下車，搭乘藍線免費接駁車往返高鐵站與活動會場。',
   },
   {
     title: '自行開車',

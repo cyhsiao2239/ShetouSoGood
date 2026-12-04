@@ -5,6 +5,7 @@ import GuavaPickingStory from './components/GuavaPickingStory.vue'
 import GuideSection from './components/GuideSection.vue'
 import PlaceCard from './components/PlaceCard.vue'
 import SiteHeader from './components/SiteHeader.vue'
+import festivalParkingMap from './assets/festival-parking-map.jpg'
 import {
   attractions,
   diyExperiences,
@@ -129,7 +130,7 @@ onBeforeUnmount(() => {
               登上<span>社頭島</span>
             </h1>
             <p class="hero-lead">
-              七、八成的襪子在這裡織出來，山腳下有芭樂園和古道；清晨的麵線、米糕，常常不到中午就賣完。
+              你知道嗎？臺灣近八成的襪子都來自社頭！這裡不只有織襪產業的驕傲，還有山腳下的芭樂園、蜿蜒的古道，以及悠閒自在的小鎮風光，等著你來探索。
             </p>
             <div class="d-flex flex-wrap gap-3">
               <a class="btn btn-success btn-lg" href="#eat">看好味道</a>
@@ -435,11 +436,11 @@ onBeforeUnmount(() => {
             </div>
           </dl>
           <ul class="mb-0">
-            <li>現場通常有織襪與農特產品展售、市集攤位。</li>
-            <li>往年曾有試吃與發票兌換活動，是否舉辦請以當年公告為準。</li>
+            <li>活動 3 天配合社頭鄉農會辦理社頭農遊季。</li>
+            <li>杜鵑花大道設有近 50 攤農產與文創市集，並有波斯菊、向日葵花海及稻草裝置藝術。</li>
           </ul>
           <p class="small mt-3 mb-0">
-            以上節目與時刻整理自原始稿；實際演出、試吃、接駁服務請以主辦單位最新公告為準。
+            演出與現場活動內容可能調整，請以主辦單位最新公告為準。
           </p>
         </div>
       </div>
@@ -463,15 +464,47 @@ onBeforeUnmount(() => {
         </div>
       </div>
       <p class="alert-note mt-4 mb-0">
-        芭樂節期間往年有免費接駁車；當年路線、班距、停車與交通管制請以社頭鄉公所公告為準。台鐵與客運班次請出發前查詢。
+        活動會場周邊人潮眾多，建議搭乘台鐵或高鐵前來，或將車輛停放在高鐵車站停車場，再轉乘免費接駁車前往會場。接駁車每 20 分鐘一班，人滿即發車；台鐵及客運班次請出發前查詢。
       </p>
-      <h3 class="h5 fw-bold mt-4 mb-3">芭樂節期間接駁路線（請以最新公告為準）</h3>
+      <h3 class="h5 fw-bold mt-4 mb-3">活動停車場</h3>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <article class="transit-card transit-card--festival h-100 border rounded-4">
+            <h4 class="h6 fw-bold">新雅路停車場</h4>
+            <p class="small mb-0">會場旁</p>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="transit-card transit-card--festival h-100 border rounded-4">
+            <h4 class="h6 fw-bold">員集路停車場</h4>
+            <p class="small mb-0">枋橋頭天門宮</p>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="transit-card transit-card--festival h-100 border rounded-4">
+            <h4 class="h6 fw-bold">高鐵車站停車場</h4>
+            <p class="small mb-0">站區路與高鐵北三路</p>
+          </article>
+        </div>
+      </div>
+      <figure class="mt-4">
+        <img
+          class="img-fluid w-100 rounded-4 border border-3 border-dark"
+          :src="festivalParkingMap"
+          alt="2026 彰化社頭織襪芭樂觀光節停車場位置示意圖"
+        />
+        <figcaption class="small text-secondary mt-2">活動停車場位置示意圖</figcaption>
+      </figure>
+      <h3 class="h5 fw-bold mt-4 mb-3">免費接駁車路線與時間</h3>
       <div class="row g-3">
         <div v-for="line in transitLines" :key="line.name" class="col-lg-4">
           <article class="transit-card transit-card--festival h-100">
             <span class="transit-line" :style="{ backgroundColor: line.color }">{{ line.name }}</span>
             <h4 class="h6 fw-bold">{{ line.route }}</h4>
             <p class="small mb-0">{{ line.time }}</p>
+            <p v-if="line.boarding" class="small mt-2 mb-0">
+              <strong>高鐵站上車位置：</strong>{{ line.boarding }}
+            </p>
           </article>
         </div>
       </div>
