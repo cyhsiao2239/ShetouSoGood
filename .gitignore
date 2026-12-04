@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.vite/
+*.local
+
+# Legacy HTML exports retained locally as reference backups
+/社頭島 - Claude.html
+/社頭島 - Claude_files/
+/社頭雜誌-html/
